@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>History of Kazakhstan – Smart Quiz</title>
+  <style>
+    * { box-sizing: border-box; }
+    :root {
+      --bg: linear-gradient(135deg, #f8fafc, #e2e8f0);
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --soft: #e2e8f0;
+      --border: #cbd5e1;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --danger-bg: #fee2e2;
+      --danger-text: #991b1b;
+      --success-bg: #dcfce7;
+      --success-text: #166534;
+      --warning-bg: #fef3c7;
+      --warning-text: #92400e;
+      --option-bg: #ffffff;
+      --option-hover: #f8faff;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+    }
+
+    body.dark {
+      --bg: linear-gradient(135deg, #0f172a, #111827);
+      --card: #111827;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --soft: #1f2937;
+      --border: #374151;
+      --primary: #818cf8;
+      --primary-hover: #6366f1;
+      --danger-bg: #3f1d1d;
+      --danger-text: #fecaca;
+      --success-bg: #163021;
+      --success-text: #bbf7d0;
+      --warning-bg: #3f3218;
+      --warning-text: #fde68a;
+      --option-bg: #111827;
+      --option-hover: #172033;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+    .card {
+      background: var(--card);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+      padding: 24px;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 2rem;
+    }
+    .sub {
+      color: var(--muted);
+      margin-bottom: 20px;
+      line-height: 1.5;
+    }
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .toolbar-right {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .pill {
+      background: var(--soft);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+    .progress {
+      width: 100%;
+      height: 10px;
+      background: var(--soft);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 16px 0 24px;
+    }
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #4f46e5, #7c3aed);
+      transition: width 0.25s ease;
+    }
+    .question-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      line-height: 1.45;
+    }
+    .hint {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 18px;
+    }
+    .answers {
+      display: grid;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    label.option {
+      display: block;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      cursor: pointer;
+      transition: 0.2s ease;
+      background: var(--option-bg);
+      color: var(--text);
+    }
+    label.option:hover {
+      border-color: var(--primary);
+      background: var(--option-hover);
+    }
+    label.option.selected {
+      border-color: var(--primary);
+      background: var(--option-hover);
+    }
+    label.option.correct-answer {
+      border-color: #22c55e;
+      background: var(--success-bg);
+      color: var(--success-text);
+    }
+    label.option.wrong-answer {
+      border-color: #ef4444;
+      background: var(--danger-bg);
+      color: var(--danger-text);
+    }
+    .option input {
+      margin-right: 10px;
+      transform: translateY(1px);
+    }
+    .controls {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    button, select {
+      border: none;
+      border-radius: 14px;
+      padding: 12px 18px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+    select {
+      background: var(--soft);
+      color: var(--text);
+    }
+    .primary { background: var(--primary); color: white; }
+    .primary:hover { background: var(--primary-hover); }
+    .secondary { background: var(--soft); color: var(--text); }
+    .secondary:hover { opacity: 0.92; }
+    .danger { background: var(--danger-bg); color: var(--danger-text); }
+    .danger:hover { opacity: 0.92; }
+    .success { background: var(--success-bg); color: var(--success-text); }
+    .success:hover { opacity: 0.92; }
+    .hidden { display: none; }
+    .feedback {
+      margin: 8px 0 20px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+    .feedback.correct {
+      background: var(--success-bg);
+      color: var(--success-text);
+    }
+    .feedback.wrong {
+      background: var(--danger-bg);
+      color: var(--danger-text);
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 18px;
+    }
+    .stat {
+      background: var(--soft);
+      padding: 14px;
+      border-radius: 16px;
+      text-align: center;
+    }
+    .stat strong {
+      display: block;
+      font-size: 1.3rem;
+      margin-bottom: 4px;
+    }
+    .result-score {
+      font-size: 2rem;
+      font-weight: 800;
+      margin: 10px 0 8px;
+    }
+    .review-list {
+      display: grid;
+      gap: 14px;
+      margin-top: 24px;
+    }
+    .review-item {
+      border: 1px solid var(--soft);
+      border-radius: 16px;
+      padding: 16px;
+      background: var(--soft);
+    }
+    .correct { border-left: 6px solid #16a34a; }
+    .wrong { border-left: 6px solid #dc2626; }
+    .muted { color: var(--muted); }
+    .small { font-size: 0.95rem; line-height: 1.5; }
+    .setup {
+      display: grid;
+      gap: 14px;
+      margin: 20px 0 24px;
+    }
+    .setup-card {
+      background: var(--soft);
+      border-radius: 16px;
+      padding: 16px;
+    }
+    .setup-card h3 {
+      margin: 0 0 8px;
+    }
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+    .footer-note {
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    @media (max-width: 760px) {
+      .stats { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .wrap { padding: 14px; }
+      .card { padding: 18px; }
+      h1 { font-size: 1.5rem; }
+      .question-title { font-size: 1.1rem; }
+      .stats { grid-template-columns: 1fr; }
+      button, select { width: 100%; }
+      .toolbar-right { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <div id="startScreen">
+        <h1>History of Kazakhstan – Smart Quiz</h1>
+        <p class="sub">Now with instant feedback, dark mode, timer, random order, practice mode for wrong answers, and result stats.</p>
+
+        <div class="setup">
+          <div class="setup-card">
+            <h3>Quiz settings</h3>
+            <div class="toggle-row">
+              <label><input type="checkbox" id="instantFeedbackToggle" checked> Show instantly if answer is correct</label>
+            </div>
+            <div class="toggle-row">
+              <label><input type="checkbox" id="shuffleToggle"> Shuffle question order</label>
+            </div>
+            <div class="toggle-row">
+              <label><input type="checkbox" id="darkModeToggle"> Start in dark mode</label>
+            </div>
+            <div class="toggle-row">
+              <label for="timerSelect">Timer:</label>
+              <select id="timerSelect">
+                <option value="0">No timer</option>
+                <option value="15">15 minutes</option>
+                <option value="30">30 minutes</option>
+                <option value="45">45 minutes</option>
+                <option value="60">60 minutes</option>
+                <option value="90">90 minutes</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="controls">
+          <button class="primary" id="startQuizBtn">Start full quiz</button>
+          <button class="secondary" id="startWrongBtn">Practice wrong answers</button>
+          <button class="secondary" id="themeBtnStart">Toggle dark mode</button>
+        </div>
+
+        <p class="footer-note">Tip: “Practice wrong answers” works after you finish at least one attempt.</p>
+      </div>
+
+      <div id="quizScreen" class="hidden">
+        <div class="toolbar">
+          <div class="toolbar-right">
+            <div class="pill" id="counter">Question 1 / 40</div>
+            <div class="pill" id="scorePreview">Score: 0</div>
+            <div class="pill" id="timerPill">Time: --:--</div>
+          </div>
+          <div class="toolbar-right">
+            <button class="secondary" id="themeBtnQuiz">Dark mode</button>
+          </div>
+        </div>
+
+        <div class="progress">
+          <div class="progress-bar" id="progressBar"></div>
+        </div>
+
+        <div class="question-title" id="questionText"></div>
+        <div class="hint" id="questionHint"></div>
+        <div class="answers" id="answersBox"></div>
+        <div id="feedbackBox" class="feedback hidden"></div>
+
+        <div class="controls">
+          <button class="secondary" id="prevBtn">Previous</button>
+          <button class="danger" id="clearBtn">Clear answer</button>
+          <button class="success" id="checkBtn">Check answer</button>
+          <button class="primary" id="nextBtn">Next</button>
+          <button class="primary hidden" id="finishBtn">Finish quiz</button>
+        </div>
+      </div>
+
+      <div id="resultScreen" class="hidden">
+        <h1>Your result</h1>
+        <div class="result-score" id="finalScore"></div>
+        <p class="sub" id="finalText"></p>
+
+        <div class="stats">
+          <div class="stat"><strong id="correctStat">0</strong>Correct</div>
+          <div class="stat"><strong id="wrongStat">0</strong>Wrong</div>
+          <div class="stat"><strong id="unansweredStat">0</strong>Blank</div>
+          <div class="stat"><strong id="percentStat">0%</strong>Percent</div>
+        </div>
+
+        <div class="controls" style="margin-top:20px;">
+          <button class="primary" id="restartBtn">Back to start</button>
+          <button class="secondary" id="reviewBtn">Show review</button>
+          <button class="secondary" id="practiceWrongBtn">Practice wrong answers</button>
+          <button class="secondary" id="themeBtnResult">Toggle dark mode</button>
+        </div>
+        <div id="reviewSection" class="review-list hidden"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const allQuestions = [
+      { id: 1, question: "What was the primary contribution of Mashkhur Zhusup Kopeev and Abai Kunanbayev to Kazakh history?", options: { A: "They combined local knowledge with critical analysis to create modern historiography.", B: "They were archaeologists who discovered ancient settlements.", C: "They worked to preserve the moral and cultural memory of the Kazakh people.", D: "They were the founders of the Alash Orda political party.", E: "They helped to establish the first national state in Central Asia." }, correct: ["C"] },
+      { id: 2, question: "What major event occurred in Kazakhstan around 6,000 years ago?", options: { A: "The start of the Bronze Age", B: "The spread of the Andronovo culture", C: "The domestication of horses", D: "The Cognitive Revolution", E: "The establishment of the Turkic Khaganate" }, correct: ["C"] },
+      { id: 3, question: "Based on the lecture, what did the Turks and Sogdians have in common that made their partnership on the Silk Road so successful?", options: { A: "They were both skilled blacksmiths and iron producers.", B: "They both wanted to control the trade routes to Byzantium.", C: "They were both nomadic peoples.", D: "They both benefited from the increased silk trade.", E: "They both had a shared enemy in the Hephthalites." }, correct: ["B", "D"] },
+      { id: 4, question: "According to the lecture, what was the primary reason for the decline of the Turgesh Khaganate?", options: { A: "The devastating defeat in the Battle of Talas.", B: "The rise of the Oghuz state.", C: "Long internal struggles between different tribal factions.", D: "Constant pressure from the Eastern Turks, Tang Dynasty, and Arabs.", E: "The shift of the capital from Suyab to Talas." }, correct: ["C", "D"] },
+      { id: 5, question: "Which statements best summarize how Genghis Khan unified the Mongols and built his empire?", options: { A: "He gained power by defeating rival tribes such as the Merkits, Tatars, and Naimans.", B: "He ruled alone, refusing to share power with anyone outside his family.", C: "He promoted loyal and skilled leaders from conquered tribes to key positions.", D: "He began his rule by conquering the Khwarazmian Empire before uniting the Mongols." }, correct: ["A", "C"] },
+      { id: 6, question: "Which statements accurately describe the social and political structure of the Kazakh Khanate and its later evolution?", options: { A: "Kazakh society was organized by ancestry, distinguishing between the 'white bone' aristocracy and the 'black bone' commoners.", B: "The biys were respected leaders who applied customary law (adat) and acted as military commanders.", C: "After Tawke Khan’s death in 1718, the Khanate unified under a single ruler of the Senior Zhüz.", D: "The three zhüzes — Senior, Middle, and Junior — likely formed from the integration of Moghul and Noghay tribal groups." }, correct: ["A", "B", "D"] },
+      { id: 7, question: "What were the main results and significance of Syrym Datov’s movement?", options: { A: "The rebellion weakened khanic authority and brought closer its eventual abolition in the Junior Jüz.", B: "The uprising united all Kazakh tribes under Datov’s permanent leadership and achieved independence.", C: "The movement forced Khan Nuraly to flee and led to the temporary establishment of a council of clan elders.", D: "The rebellion ended with Datov’s victory over the Russian army and full restoration of Kazakh autonomy." }, correct: ["A", "C"] },
+      { id: 8, question: "How do historians interpret the nature of Kenesary’s movement?", options: { A: "Both historians agreed that it was a fully developed national-liberation movement of the Kazakh nation.", B: "Both historians saw it as an uprising caused mainly by religious divisions between the clans.", C: "Steven Sabol viewed it as a traditionalist 'protest of restoration' aiming to revive khanic authority and protect nomadic life.", D: "Yuriy Malikov considered it a modernizing movement seeking to build a new centralized and anti-traditional state." }, correct: ["D", "C"] },
+      { id: 9, question: "Why did the early Soviet government ally itself with the native peoples of Central Asia?", options: { A: "To gain their support against the White forces and Western imperial powers.", B: "To continue the old Tsarist policy of Russification and land seizure.", C: "To weaken Russian settlers who had illegally taken land.", D: "To prevent the creation of new ethnic-based republics in the region." }, correct: ["A", "C"] },
+      { id: 10, question: "What role did Kazakhstan play in the First Five-Year Plan?", options: { A: "It became a center for industrialization due to its natural resources.", B: "It hosted large-scale projects like the Turkestan-Siberia Railway (Turksib).", C: "It was excluded from industrial development to remain an agricultural region.", D: "It refused to participate in Soviet industrial programs." }, correct: ["A", "B"] },
+      { id: 11, question: "Why was Yermukhan Bekmakhanov punished by Soviet authorities?", options: { A: "He wrote a book about Kenesary Kasymov’s uprising against the Russian Empire.", B: "He promoted national ideas that were viewed as dangerous by the Party.", C: "He supported Khrushchev’s policy of virgin land plowing.", D: "He refused to publish his research under Party control." }, correct: ["A", "B"] },
+      { id: 12, question: "What were the main results of the Virgin Lands Campaign?", options: { A: "Farmers were allowed to own private land and sell their harvest freely.", B: "Soil erosion and dust storms damaged agricultural lands.", C: "The share of Kazakhs in the population increased to more than half.", D: "Kazakhstan became one of the main grain producers of the USSR." }, correct: ["B", "D"] },
+      { id: 13, question: "What showed the rise of national consciousness among Kazakh youth in the 1960s–1970s?", options: { A: "The creation of the student movement 'Zhas Tulpar.'", B: "The organization of the Tselinograd protests in 1979.", C: "The spread of youth societies such as 'Taishubar' and 'Zhas Ulan.'", D: "The opening of private Kazakh-language universities." }, correct: ["A", "C"] },
+      { id: 14, question: "What were the main causes of Kazakhstan’s economic crisis after the collapse of the USSR?", options: { A: "The destruction of inter-republic supply chains and loss of markets.", B: "The rapid growth of new private high-tech industries in the regions.", C: "The massive inflow of foreign investment from Western countries.", D: "The fall of production, rising prices, and decline in household incomes." }, correct: ["A", "D"] },
+      { id: 15, question: "What were the main results of the Constitutional Law on State Independence of Kazakhstan (1991)?", options: { A: "It confirmed the country’s full ownership of land, natural resources, and airspace.", B: "It made Kazakhstan part of a new political union with the former Soviet republics.", C: "It granted the republic the right to design its own national economic model.", D: "It restricted private property and returned to a centralized Soviet system." }, correct: ["A", "C"] },
+      { id: 16, question: "What were the key developments in Kazakhstan’s political system during the 1990s and early 2000s?", options: { A: "The Constitution of 1995 established a presidential form of government and separation of powers.", B: "The Parliament became the only body of power and dismissed the presidency.", C: "The Law on Political Parties recognized parties as institutions of civil society.", D: "The electoral system was changed to allow direct rule by the Supreme Council." }, correct: ["A", "C"] },
+      { id: 17, question: "What were the main strategic aims of the Kazakhstan-2030 and Kazakhstan-2050 programs?", options: { A: "To ensure economic growth, diversification, and social stability.", B: "To close the economy and return to central planning.", C: "To achieve self-sufficiency by limiting global trade and investment.", D: "To enter the top group of most developed and competitive countries." }, correct: ["A", "D"] },
+      { id: 18, question: "Lecture highlights a dual system of authority in the Karakhanid state. What did this system primarily entail?", options: { A: "The ruler was a senior khan, and a younger one ruled a separate domain.", B: "The state was divided into an Eastern and a Western Khanate, with the Eastern Khanate holding primacy.", C: "The state was ruled by both a religious leader and a secular leader.", D: "The state was a loose confederation of independent tribes with no central authority.", E: "The western part of the state was ruled by the Samanid dynasty, and the eastern part by the Karakhanids." }, correct: ["B"] },
+      { id: 19, question: "What does the literary work 'Diwan Lughat al-Turk' reveal about Mahmud al-Kashgari's contributions to Turkic studies?", options: { A: "He wrote a medical textbook that was used in Europe.", B: "He created the first encyclopedia of Turkic languages.", C: "He was a leading figure in the Sufi movement.", D: "He created a map of the Turkic world.", E: "He wrote a didactic poem on good governance." }, correct: ["B", "D"] },
+      { id: 20, question: "Which statements correctly describe the governance, culture, and later development of the Golden Horde?", options: { A: "Batu Khan founded Sarai on the Volga River and supported Muslim merchants, earning the title Sayin Khan.", B: "Berke Khan converted to Islam and allied with the Mamluks against the Ilkhanate in Persia.", C: "Mengü-Temür established independence by minting coins in his name and supporting Italian trading colonies.", D: "Özbek Khan banned religious tolerance and persecuted Russian Orthodox priests." }, correct: ["A", "B", "C"] },
+      { id: 21, question: "What key social development encouraged Russian peasants to migrate to Kazakhstan after 1861?", options: { A: "The emancipation of serfs, which allowed mobility but left many landless.", B: "The destruction of Russia’s grain economy, compelling farmers to adopt nomadism.", C: "A royal decree requiring ethnic Russians to settle in frontier territories.", D: "The imposition of compulsory industrial labor in central Russian urban areas." }, correct: ["A"] },
+      { id: 22, question: "What was the historical importance of the Steppe Statute of 1891 for Kazakh land ownership?", options: { A: "It created a self-governing autonomous territory for Kazakhs.", B: "It designated Kazakh lands as state property under the Tsarist regime.", C: "It prohibited Russian peasant resettlement in order to preserve nomadic life.", D: "It required Kazakh nomads to convert to Christianity to retain land rights." }, correct: ["B"] },
+      { id: 23, question: "In Eric Wolf’s analytical framework, how did the Russian reforms of 1822 act as a ‘wedge’ within Kazakh society?", options: { A: "By incorporating Kazakh elites into imperial administration through land incentives.", B: "By integrating customary law (adat) with imperial legal structures.", C: "By replacing kinship-based identities with externally imposed administrative divisions.", D: "By immediately ending nomadism and enforcing settled agriculture." }, correct: ["C"] },
+      { id: 24, question: "Why did Alikhan Bokeykhanov and other Alash thinkers support a ‘Westernist’ orientation despite colonial pressures from Russia?", options: { A: "They considered Russian industrial output superior to Western Europe’s.", B: "They saw Russia as a bridge connecting Kazakhstan to European intellectual and technological progress.", C: "They viewed centralized autocracy as the best political system for nomadic societies.", D: "They aimed for full cultural assimilation into Russian society." }, correct: ["B"] },
+      { id: 25, question: "How did the Resettlement Administration employ a façade of scientific objectivity to legitimize the seizure of Kazakh land?", options: { A: "By presenting selective statistical data to justify politically motivated land redistribution as neutral policy.", B: "By conducting thorough soil studies ensuring settlers used only unused land.", C: "By educating Kazakh intermediaries in Russian agricultural methods.", D: "By establishing a fair system of land allocation that considered seasonal migration patterns." }, correct: ["A"] },
+      { id: 26, question: "Why did the absence of a reciprocal arrangement (‘quid pro quo’) in the 1916 labor mobilization provoke severe consequences?", options: { A: "Kazakhs were forced into frontline combat despite exemptions.", B: "They had to fund their own equipment and travel.", C: "Central Asians were treated as labor resources rather than political subjects with negotiable rights.", D: "The decree lacked approval from Tsar Nicholas II." }, correct: ["C"] },
+      { id: 27, question: "Why did Soviet historiography provide a partial portrayal of Alikhan Bökeikhanov?", options: { A: "It highlighted his nationalist political leadership while overlooking his scholarly and ethnographic contributions.", B: "It emphasized his scientific work and downplayed his political engagement.", C: "It depicted him as supportive of Tsarist colonial policy.", D: "It focused on forestry research while ignoring his Alash Orda role." }, correct: ["A"] },
+      { id: 28, question: "If a Kazakh intellectual in 1905 collaborated tactically with the Constitutional Democrats (Kadets) to advocate land reform, education, and representation, this would represent:", options: { A: "A refusal to engage with imperial political structures.", B: "A purely ideological alignment with Russian liberal nationalism.", C: "A pragmatic effort to utilize imperial political mechanisms to promote national interests.", D: "A strategy aimed at initiating armed resistance." }, correct: ["C"] },
+      { id: 29, question: "According to Matt Payne, what generated the strongest opposition to the policy of nativizing the Turksib railway workforce?", options: { A: "European engineers concerned about technical risks.", B: "Traditional Kazakh communities and especially European workers already employed on the railway.", C: "The Soviet leadership opposed to affirmative action.", D: "Armed Muslim insurgents controlling the steppe." }, correct: ["B"] },
+      { id: 30, question: "Which interpretation best captures Payne’s overall assessment of the historical impact of the Turksib railway on Kazakh society?", options: { A: "It failed to transform society and merely reinforced colonial structures.", B: "It functioned only as an instrument of repression without lasting structural change.", C: "It simultaneously fostered ethnic tensions and enabled social mobility, contributing to the rise of a Kazakh working class and future Soviet leadership.", D: "It undermined Soviet authority in Kazakhstan." }, correct: ["C"] },
+      { id: 31, question: "How does Niccolò Pianciola interpret the tension between state ‘relief’ policies and resource extraction in Kazakhstan during 1931–1932?", options: { A: "State grain deliveries and livestock imports completely compensated for the losses caused by procurement demands.", B: "Although the state provided limited aid through grain allocations and livestock imports, continued procurement quotas and exports resulted in an overall depletion of resources, worsening the subsistence crisis.", C: "Livestock imports from Xinjiang surpassed local losses, enabling swift recovery by 1932.", D: "Reduced procurement quotas in 1932 ensured that Kazakhstan avoided excessive grain requisitions." }, correct: ["B"] },
+      { id: 32, question: "Why did the Karagandy activists’ meeting of 15 March 1956 devote minimal attention to the issue of the ‘cult of personality’ in its official record?", options: { A: "Participants prioritized practical agricultural concerns, while political debates were deferred or selectively documented.", B: "Attendees were unaware of Stalin’s leadership role in the USSR.", C: "The meeting was conducted without speakers due to secrecy.", D: "Party regulations prohibited discussion of agricultural issues." }, correct: ["A"] },
+      { id: 33, question: "In Michaela Pohl’s study ‘The Planet of One Hundred Languages,’ how do the experiences of deported communities such as Germans, Chechens, and Ingush complicate conventional interpretations of the Virgin Lands campaign?", options: { A: "They suggest that only Russians and Kazakhs significantly influenced regional development.", B: "They reveal that pre-existing deportations and ethnic diversity were crucial factors shaping local society both before and during the campaign.", C: "They demonstrate that ethnic tensions were entirely absent in the region.", D: "They indicate that all deported groups responded uniformly to Soviet policies." }, correct: ["B"] },
+      { id: 34, question: "Pohl observes that by 1956 lists of ‘exemplary workers’ expanded to over 1000 pages and included representatives of multiple nationalities. What historical conclusion can best be drawn from this?", options: { A: "Non-Slavic populations were excluded from official recognition.", B: "State reward mechanisms functioned to promote a collective identity linked to the Virgin Lands project across ethnic groups.", C: "Recognition was reserved exclusively for workers from Moscow.", D: "The inclusiveness of the lists proves that inequality did not exist in the Soviet system." }, correct: ["B"] },
+      { id: 35, question: "According to Martha Brill Olcott (1995), The Kazakhs, what broader conclusion can be drawn about Kazakhstan’s advantages at independence?", options: { A: "They ensured rapid economic development.", B: "They guaranteed political stability.", C: "They created conditions that complicated full independence.", D: "They eliminated dependence on former Soviet republics." }, correct: ["C"] },
+      { id: 36, question: "According to Martha Brill Olcott (1995), The Kazakhs, what principle defines Kazakhstan as a state in the constitution?", options: { A: "A religious state guided by Islamic law", B: "A democratic, secular, and unitary state", C: "A federation of autonomous regions", D: "A socialist republic under party leadership" }, correct: ["B"] },
+      { id: 37, question: "According to Martha Brill Olcott (1995), The Kazakhs, why did Kazakhstan’s economic advantages also complicate its transition to independence?", options: { A: "Its industries depended heavily on the Soviet economic system.", B: "Its leaders refused to adopt market reforms.", C: "Its population rejected economic modernization.", D: "Its natural resources had already been depleted." }, correct: ["A"] },
+      { id: 38, question: "According to Nyshanbayev et al. (2025), what limitation exists in the current academic literature on Kazakhstan’s foreign policy?", options: { A: "It ignores Kazakhstan’s relations with Russia", B: "It focuses mainly on Tokayev’s reforms", C: "It concentrates largely on the Nazarbayev period", D: "It excludes economic aspects of diplomacy" }, correct: ["C"] },
+      { id: 39, question: "According to Nyshanbayev et al. (2025), which organization helped resolve border and security issues between Kazakhstan and China?", options: { A: "Eurasian Economic Union", B: "United Nations Security Council", C: "Shanghai Cooperation Organization", D: "World Trade Organization" }, correct: ["C"] },
+      { id: 40, question: "According to Nyshanbayev et al. (2025), how did Kazakhstan benefit from participation in China’s ‘One Belt One Road’ initiative?", options: { A: "It increased investments and infrastructure development", B: "It reduced Kazakhstan’s dependence on trade routes", C: "It replaced Kazakhstan’s domestic economic programs", D: "It eliminated competition in energy markets" }, correct: ["A"] }
+    ];
+
+    let quizQuestions = [];
+    let currentIndex = 0;
+    let userAnswers = [];
+    let checkedAnswers = [];
+    let score = 0;
+    let wrongQuestionIds = JSON.parse(localStorage.getItem('wrongQuestionIds') || '[]');
+    let timerMinutes = 0;
+    let timerSecondsLeft = 0;
+    let timerInterval = null;
+    let instantFeedbackEnabled = true;
+
+    const body = document.body;
+    const startScreen = document.getElementById('startScreen');
+    const quizScreen = document.getElementById('quizScreen');
+    const resultScreen = document.getElementById('resultScreen');
+    const questionText = document.getElementById('questionText');
+    const questionHint = document.getElementById('questionHint');
+    const answersBox = document.getElementById('answersBox');
+    const counter = document.getElementById('counter');
+    const scorePreview = document.getElementById('scorePreview');
+    const progressBar = document.getElementById('progressBar');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const finishBtn = document.getElementById('finishBtn');
+    const clearBtn = document.getElementById('clearBtn');
+    const checkBtn = document.getElementById('checkBtn');
+    const feedbackBox = document.getElementById('feedbackBox');
+    const finalScore = document.getElementById('finalScore');
+    const finalText = document.getElementById('finalText');
+    const restartBtn = document.getElementById('restartBtn');
+    const reviewBtn = document.getElementById('reviewBtn');
+    const reviewSection = document.getElementById('reviewSection');
+    const practiceWrongBtn = document.getElementById('practiceWrongBtn');
+    const correctStat = document.getElementById('correctStat');
+    const wrongStat = document.getElementById('wrongStat');
+    const unansweredStat = document.getElementById('unansweredStat');
+    const percentStat = document.getElementById('percentStat');
+    const timerPill = document.getElementById('timerPill');
+
+    const startQuizBtn = document.getElementById('startQuizBtn');
+    const startWrongBtn = document.getElementById('startWrongBtn');
+    const instantFeedbackToggle = document.getElementById('instantFeedbackToggle');
+    const shuffleToggle = document.getElementById('shuffleToggle');
+    const darkModeToggle = document.getElementById('darkModeToggle');
+    const timerSelect = document.getElementById('timerSelect');
+    const themeBtnStart = document.getElementById('themeBtnStart');
+    const themeBtnQuiz = document.getElementById('themeBtnQuiz');
+    const themeBtnResult = document.getElementById('themeBtnResult');
+
+    function arraysEqual(a, b) {
+      const x = [...a].sort();
+      const y = [...b].sort();
+      return JSON.stringify(x) === JSON.stringify(y);
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function formatTime(seconds) {
+      const min = Math.floor(seconds / 60).toString().padStart(2, '0');
+      const sec = (seconds % 60).toString().padStart(2, '0');
+      return `${min}:${sec}`;
+    }
+
+    function updateTimerDisplay() {
+      timerPill.textContent = timerMinutes > 0 ? `Time: ${formatTime(timerSecondsLeft)}` : 'Time: --:--';
+    }
+
+    function stopTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = null;
+    }
+
+    function startTimer() {
+      stopTimer();
+      if (timerMinutes <= 0) {
+        updateTimerDisplay();
+        return;
+      }
+      timerSecondsLeft = timerMinutes * 60;
+      updateTimerDisplay();
+      timerInterval = setInterval(() => {
+        timerSecondsLeft--;
+        updateTimerDisplay();
+        if (timerSecondsLeft <= 0) {
+          stopTimer();
+          showResults(true);
+        }
+      }, 1000);
+    }
+
+    function applyTheme(isDark) {
+      body.classList.toggle('dark', isDark);
+      darkModeToggle.checked = isDark;
+    }
+
+    function toggleTheme() {
+      applyTheme(!body.classList.contains('dark'));
+    }
+
+    function buildQuizQuestions(mode) {
+      if (mode === 'wrong') {
+        const filtered = allQuestions.filter(q => wrongQuestionIds.includes(q.id));
+        quizQuestions = filtered.length ? filtered : [...allQuestions];
+      } else {
+        quizQuestions = [...allQuestions];
+      }
+      if (shuffleToggle.checked) quizQuestions = shuffleArray(quizQuestions);
+    }
+
+    function startQuiz(mode = 'full') {
+      buildQuizQuestions(mode);
+      currentIndex = 0;
+      userAnswers = Array(quizQuestions.length).fill(null).map(() => []);
+      checkedAnswers = Array(quizQuestions.length).fill(false);
+      score = 0;
+      instantFeedbackEnabled = instantFeedbackToggle.checked;
+      timerMinutes = Number(timerSelect.value);
+      applyTheme(darkModeToggle.checked);
+      reviewSection.classList.add('hidden');
+      reviewBtn.textContent = 'Show review';
+      startScreen.classList.add('hidden');
+      resultScreen.classList.add('hidden');
+      quizScreen.classList.remove('hidden');
+      startTimer();
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const q = quizQuestions[currentIndex];
+      const isMultiple = q.correct.length > 1;
+      questionText.textContent = `${q.id}. ${q.question}`;
+      questionHint.textContent = isMultiple ? `Select ${q.correct.length} answers.` : 'Select 1 answer.';
+      counter.textContent = `Question ${currentIndex + 1} / ${quizQuestions.length}`;
+      scorePreview.textContent = `Score: ${score}`;
+      progressBar.style.width = `${((currentIndex + 1) / quizQuestions.length) * 100}%`;
+      feedbackBox.classList.add('hidden');
+      feedbackBox.textContent = '';
+
+      answersBox.innerHTML = '';
+      Object.entries(q.options).forEach(([key, value]) => {
+        const label = document.createElement('label');
+        label.className = 'option';
+        if (userAnswers[currentIndex].includes(key)) label.classList.add('selected');
+
+        const input = document.createElement('input');
+        input.type = isMultiple ? 'checkbox' : 'radio';
+        input.name = `question-${q.id}`;
+        input.value = key;
+        input.checked = userAnswers[currentIndex].includes(key);
+        input.disabled = checkedAnswers[currentIndex];
+
+        input.addEventListener('change', () => {
+          if (checkedAnswers[currentIndex]) return;
+          if (isMultiple) {
+            let selected = [...userAnswers[currentIndex]];
+            if (input.checked) {
+              if (!selected.includes(key)) selected.push(key);
+            } else {
+              selected = selected.filter(item => item !== key);
+            }
+            userAnswers[currentIndex] = selected;
+          } else {
+            userAnswers[currentIndex] = [key];
+          }
+          renderQuestion();
+        });
+
+        label.appendChild(input);
+        label.append(` ${key}) ${value}`);
+
+        if (checkedAnswers[currentIndex]) {
+          if (q.correct.includes(key)) label.classList.add('correct-answer');
+          if (userAnswers[currentIndex].includes(key) && !q.correct.includes(key)) label.classList.add('wrong-answer');
+        }
+
+        answersBox.appendChild(label);
+      });
+
+      prevBtn.disabled = currentIndex === 0;
+      nextBtn.classList.toggle('hidden', currentIndex === quizQuestions.length - 1);
+      finishBtn.classList.toggle('hidden', currentIndex !== quizQuestions.length - 1);
+
+      if (checkedAnswers[currentIndex]) {
+        const correctText = [...q.correct].sort().join(', ');
+        const isRight = arraysEqual(userAnswers[currentIndex], q.correct);
+        feedbackBox.className = `feedback ${isRight ? 'correct' : 'wrong'}`;
+        feedbackBox.innerHTML = isRight
+          ? `Correct! ✅`
+          : `Not correct. ❌ Correct answer: ${correctText}`;
+        feedbackBox.classList.remove('hidden');
+      }
+    }
+
+    function checkCurrentAnswer() {
+      if (checkedAnswers[currentIndex]) return;
+      const q = quizQuestions[currentIndex];
+      const selected = userAnswers[currentIndex];
+      if (!selected.length) {
+        feedbackBox.className = 'feedback wrong';
+        feedbackBox.textContent = 'Choose at least one answer first.';
+        feedbackBox.classList.remove('hidden');
+        return;
+      }
+      checkedAnswers[currentIndex] = true;
+      if (arraysEqual(selected, q.correct)) score++;
+      if (instantFeedbackEnabled) renderQuestion();
+      else scorePreview.textContent = `Score: ${score}`;
+    }
+
+    function showResults(timeExpired = false) {
+      stopTimer();
+      quizScreen.classList.add('hidden');
+      resultScreen.classList.remove('hidden');
+
+      let correctCount = 0;
+      let wrongCount = 0;
+      let blankCount = 0;
+      const currentWrongIds = [];
+
+      quizQuestions.forEach((q, index) => {
+        if (!userAnswers[index].length) {
+          blankCount++;
+          currentWrongIds.push(q.id);
+        } else if (arraysEqual(userAnswers[index], q.correct)) {
+          correctCount++;
+        } else {
+          wrongCount++;
+          currentWrongIds.push(q.id);
+        }
+      });
+
+      wrongQuestionIds = [...new Set(currentWrongIds)];
+      localStorage.setItem('wrongQuestionIds', JSON.stringify(wrongQuestionIds));
+
+      const percent = Math.round((correctCount / quizQuestions.length) * 100);
+      finalScore.textContent = `${correctCount} / ${quizQuestions.length}`;
+      finalText.textContent = timeExpired
+        ? `Time is up. You scored ${percent}%.`
+        : `You scored ${percent}%. Instant feedback and wrong-answer practice are enabled.`;
+
+      correctStat.textContent = correctCount;
+      wrongStat.textContent = wrongCount;
+      unansweredStat.textContent = blankCount;
+      percentStat.textContent = `${percent}%`;
+
+      renderReview();
+    }
+
+    function renderReview() {
+      reviewSection.innerHTML = '';
+      quizQuestions.forEach((q, index) => {
+        const item = document.createElement('div');
+        const correct = arraysEqual(userAnswers[index], q.correct);
+        item.className = `review-item ${correct ? 'correct' : 'wrong'}`;
+
+        const userText = userAnswers[index].length ? userAnswers[index].sort().join(', ') : 'No answer';
+        const correctText = [...q.correct].sort().join(', ');
+
+        item.innerHTML = `
+          <div><strong>${q.id}. ${q.question}</strong></div>
+          <div class="small muted" style="margin-top:8px;">Your answer: ${userText}</div>
+          <div class="small muted">Correct answer: ${correctText}</div>
+        `;
+        reviewSection.appendChild(item);
+      });
+    }
+
+    prevBtn.addEventListener('click', () => {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderQuestion();
+      }
+    });
+
+    nextBtn.addEventListener('click', () => {
+      if (!checkedAnswers[currentIndex] && instantFeedbackEnabled) checkCurrentAnswer();
+      if (currentIndex < quizQuestions.length - 1) {
+        currentIndex++;
+        renderQuestion();
+      }
+    });
+
+    finishBtn.addEventListener('click', () => {
+      if (!checkedAnswers[currentIndex] && instantFeedbackEnabled) checkCurrentAnswer();
+      showResults();
+    });
+
+    clearBtn.addEventListener('click', () => {
+      if (checkedAnswers[currentIndex]) return;
+      userAnswers[currentIndex] = [];
+      renderQuestion();
+    });
+
+    checkBtn.addEventListener('click', checkCurrentAnswer);
+
+    restartBtn.addEventListener('click', () => {
+      stopTimer();
+      resultScreen.classList.add('hidden');
+      quizScreen.classList.add('hidden');
+      startScreen.classList.remove('hidden');
+    });
+
+    reviewBtn.addEventListener('click', () => {
+      reviewSection.classList.toggle('hidden');
+      reviewBtn.textContent = reviewSection.classList.contains('hidden') ? 'Show review' : 'Hide review';
+    });
+
+    practiceWrongBtn.addEventListener('click', () => startQuiz('wrong'));
+    startQuizBtn.addEventListener('click', () => startQuiz('full'));
+    startWrongBtn.addEventListener('click', () => startQuiz('wrong'));
+    themeBtnStart.addEventListener('click', toggleTheme);
+    themeBtnQuiz.addEventListener('click', toggleTheme);
+    themeBtnResult.addEventListener('click', toggleTheme);
+
+    applyTheme(false);
+    updateTimerDisplay();
+  </script>
+</body>
+</html>
